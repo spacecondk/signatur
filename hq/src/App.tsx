@@ -369,11 +369,11 @@ function FloorPlan({
   onSelect: (id: number) => void
 }) {
   const areas = [
-    { id: 1, points: '75,85 460,85 460,345 75,345', label: '01', lx: 255, ly: 220 },
-    { id: 2, points: '460,85 650,85 650,200 460,200', label: '02', lx: 555, ly: 145 },
-    { id: 3, points: '460,200 650,200 650,345 460,345', label: '03', lx: 555, ly: 275 },
-    { id: 4, points: '650,85 850,85 850,230 650,230', label: '04', lx: 750, ly: 155 },
-    { id: 5, points: '650,230 850,230 850,345 650,345', label: '05', lx: 750, ly: 295 },
+    { id: 1, points: '75,85 460,85 460,345 75,345', label: '01', lx: 255, ly: 200 },
+    { id: 2, points: '460,85 650,85 650,200 460,200', label: '02', lx: 555, ly: 118 },
+    { id: 3, points: '460,200 650,200 650,345 460,345', label: '03', lx: 555, ly: 248 },
+    { id: 4, points: '650,85 850,85 850,230 650,230', label: '04', lx: 750, ly: 128 },
+    { id: 5, points: '650,230 850,230 850,345 650,345', label: '05', lx: 750, ly: 268 },
   ]
 
   return (
@@ -509,35 +509,35 @@ function FloorPlan({
         <g key={i}>
           <rect
             x={478 + (i % 2) * 75}
-            y={102 + Math.floor(i / 2) * 52}
+            y={138 + Math.floor(i / 2) * 28}
             width="48"
-            height="23"
+            height="18"
             fill="#56605f"
             stroke="#858e8a"
           />
           <circle
             cx={502 + (i % 2) * 75}
-            cy={137 + Math.floor(i / 2) * 52}
-            r="5"
+            cy={165 + Math.floor(i / 2) * 28}
+            r="4"
             fill="#f05500"
           />
         </g>
       ))}
-      <ellipse cx="554" cy="276" rx="48" ry="20" fill="#596160" stroke="#a5aaa4" />
-      <circle cx="514" cy="276" r="5" fill="#a5aaa4" />
-      <circle cx="594" cy="276" r="5" fill="#a5aaa4" />
-      <rect x="678" y="108" width="145" height="52" fill="#161a1b" stroke="#f05500" />
+      <ellipse cx="554" cy="300" rx="42" ry="16" fill="#596160" stroke="#a5aaa4" />
+      <circle cx="520" cy="300" r="4" fill="#a5aaa4" />
+      <circle cx="588" cy="300" r="4" fill="#a5aaa4" />
+      <rect x="678" y="148" width="145" height="52" fill="#161a1b" stroke="#f05500" />
       <path
-        d="M690 145l22-18 18 10 22-19 20 12 25-16 18 9"
+        d="M690 185l22-18 18 10 22-19 20 12 25-16 18 9"
         fill="none"
         stroke="#79a4a0"
         strokeWidth="2"
       />
-      <path d="M691 151h119" stroke="#4f5857" />
-      <rect x="681" y="267" width="60" height="44" fill="#515b5b" stroke="#87908b" />
-      <rect x="758" y="267" width="60" height="44" fill="#515b5b" stroke="#87908b" />
+      <path d="M691 191h119" stroke="#4f5857" />
+      <rect x="681" y="292" width="60" height="36" fill="#515b5b" stroke="#87908b" />
+      <rect x="758" y="292" width="60" height="36" fill="#515b5b" stroke="#87908b" />
       <path
-        d="M686 276h49m-49 7h35M763 276h48m-48 7h38"
+        d="M686 300h49m-49 7h35M763 300h48m-48 7h38"
         stroke="#d2aa75"
         opacity=".75"
       />
