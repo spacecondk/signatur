@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import {
   ArrowDown,
   ArrowUpRight,
@@ -6,7 +6,10 @@ import {
   X,
   MoveUpRight,
   RadioTower,
+  Box,
 } from 'lucide-react'
+
+const Site3D = lazy(() => import('./Site3D'))
 
 type Zone = {
   id: number
@@ -756,6 +759,9 @@ function App() {
           <a href="#plantegning" onClick={closeMenu}>
             Plantegning
           </a>
+          <a href="#model3d" onClick={closeMenu}>
+            3D-plan
+          </a>
           <a href="#site" onClick={closeMenu}>
             Placering
           </a>
@@ -960,6 +966,50 @@ function App() {
                   Plantegning er vejledende.
                 </div>
               </aside>
+            </div>
+          </div>
+        </section>
+
+        <section className="section model3d-section" id="model3d" aria-labelledby="model3d-heading">
+          <div className="section-inner">
+            <div className="section-head">
+              <div>
+                <div className="section-kicker">01b / 3D-plan · Engdraget 7B</div>
+                <h2 id="model3d-heading">
+                  Grund og
+                  <br />
+                  værksted i 3D.
+                </h2>
+              </div>
+              <p className="section-lead">
+                Drejbaren model af grunden: hall, kontorannex, yard, jernbane og
+                zoner. Klik en volumen for at synce med plantegningen.
+              </p>
+            </div>
+            <div className="model3d-frame">
+              <Suspense
+                fallback={
+                  <div className="model3d-fallback">
+                    <Box size={22} />
+                    Indlæser 3D-plan…
+                  </div>
+                }
+              >
+                <Site3D selectedZone={selectedZone} onSelectZone={setSelectedZone} />
+              </Suspense>
+            </div>
+            <div className="zone-list model3d-zones" role="group" aria-label="Vælg zone i 3D">
+              {zones.map((zone) => (
+                <button
+                  key={zone.id}
+                  type="button"
+                  className={`zone-chip ${selectedZone === zone.id ? 'active' : ''}`}
+                  onClick={() => setSelectedZone(zone.id)}
+                  aria-pressed={selectedZone === zone.id}
+                >
+                  {String(zone.id).padStart(2, '0')} / {zone.short}
+                </button>
+              ))}
             </div>
           </div>
         </section>
