@@ -769,11 +769,11 @@ function App() {
             <p className="hero-brand" id="hero-brand">
               SPACE <span>CON</span>
             </p>
-            <h1>Kontor og værksted til det næste habitat — og til Grok Bot.</h1>
+            <h1>Vores nye kontor og værksted — til habitatet og til Grok Bot.</h1>
             <p className="hero-intro">
-              Et jordnært HQ i den eksisterende hal ved jernbanen: prototypshal,
-              kontor og Mission Ops. Bygget til at kunne starte en dag — ikke
-              som science fiction.
+              Et jordnært HQ i den eksisterende hall ved jernbanen: prototypshal,
+              kontor og Mission Ops. Bygget, så vi kan starte en dag — ikke som
+              science fiction.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#plantegning">
