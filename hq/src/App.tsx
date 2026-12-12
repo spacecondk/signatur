@@ -369,11 +369,11 @@ function FloorPlan({
   onSelect: (id: number) => void
 }) {
   const areas = [
-    { id: 1, points: '75,85 460,85 460,345 75,345', label: '01', lx: 255, ly: 200 },
-    { id: 2, points: '460,85 650,85 650,200 460,200', label: '02', lx: 555, ly: 118 },
-    { id: 3, points: '460,200 650,200 650,345 460,345', label: '03', lx: 555, ly: 248 },
-    { id: 4, points: '650,85 850,85 850,230 650,230', label: '04', lx: 750, ly: 128 },
-    { id: 5, points: '650,230 850,230 850,345 650,345', label: '05', lx: 750, ly: 268 },
+    { id: 1, points: '75,85 460,85 460,345 75,345', label: '01', lx: 268, ly: 160 },
+    { id: 2, points: '460,85 650,85 650,200 460,200', label: '02', lx: 555, ly: 104 },
+    { id: 3, points: '460,200 650,200 650,345 460,345', label: '03', lx: 555, ly: 232 },
+    { id: 4, points: '650,85 850,85 850,230 650,230', label: '04', lx: 750, ly: 108 },
+    { id: 5, points: '650,230 850,230 850,345 650,345', label: '05', lx: 750, ly: 258 },
   ]
 
   return (
@@ -421,19 +421,19 @@ function FloorPlan({
             y={area.ly}
             fill={selected === area.id ? '#ff8549' : '#f05500'}
             fontFamily="DM Mono, monospace"
-            fontSize="12"
+            fontSize="13"
             textAnchor="middle"
           >
             {area.label}
           </text>
           <text
             x={area.lx}
-            y={area.ly + 24}
-            fill="#e1e1d9"
-            fontFamily="Manrope, sans-serif"
-            fontWeight="700"
-            fontSize="12"
+            y={area.ly + 18}
+            fill="#c9ceca"
+            fontFamily="DM Mono, monospace"
+            fontSize="9"
             textAnchor="middle"
+            letterSpacing="1"
           >
             {zones[area.id - 1].short.toUpperCase()}
           </text>
@@ -509,35 +509,35 @@ function FloorPlan({
         <g key={i}>
           <rect
             x={478 + (i % 2) * 75}
-            y={138 + Math.floor(i / 2) * 28}
+            y={148 + Math.floor(i / 2) * 24}
             width="48"
-            height="18"
+            height="16"
             fill="#56605f"
             stroke="#858e8a"
           />
           <circle
             cx={502 + (i % 2) * 75}
-            cy={165 + Math.floor(i / 2) * 28}
-            r="4"
+            cy={172 + Math.floor(i / 2) * 24}
+            r="3.5"
             fill="#f05500"
           />
         </g>
       ))}
-      <ellipse cx="554" cy="300" rx="42" ry="16" fill="#596160" stroke="#a5aaa4" />
-      <circle cx="520" cy="300" r="4" fill="#a5aaa4" />
-      <circle cx="588" cy="300" r="4" fill="#a5aaa4" />
-      <rect x="678" y="148" width="145" height="52" fill="#161a1b" stroke="#f05500" />
+      <ellipse cx="554" cy="310" rx="40" ry="14" fill="#596160" stroke="#a5aaa4" />
+      <circle cx="522" cy="310" r="3.5" fill="#a5aaa4" />
+      <circle cx="586" cy="310" r="3.5" fill="#a5aaa4" />
+      <rect x="678" y="155" width="145" height="48" fill="#161a1b" stroke="#f05500" />
       <path
-        d="M690 185l22-18 18 10 22-19 20 12 25-16 18 9"
+        d="M690 188l22-16 18 9 22-17 20 11 25-14 18 8"
         fill="none"
         stroke="#79a4a0"
         strokeWidth="2"
       />
-      <path d="M691 191h119" stroke="#4f5857" />
-      <rect x="681" y="292" width="60" height="36" fill="#515b5b" stroke="#87908b" />
-      <rect x="758" y="292" width="60" height="36" fill="#515b5b" stroke="#87908b" />
+      <path d="M691 194h119" stroke="#4f5857" />
+      <rect x="681" y="300" width="60" height="30" fill="#515b5b" stroke="#87908b" />
+      <rect x="758" y="300" width="60" height="30" fill="#515b5b" stroke="#87908b" />
       <path
-        d="M686 300h49m-49 7h35M763 300h48m-48 7h38"
+        d="M686 308h49m-49 6h35M763 308h48m-48 6h38"
         stroke="#d2aa75"
         opacity=".75"
       />
