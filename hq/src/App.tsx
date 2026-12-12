@@ -4,7 +4,6 @@ import {
   ArrowUpRight,
   Menu,
   X,
-  MapPin,
   MoveUpRight,
   RadioTower,
 } from 'lucide-react'
@@ -92,13 +91,17 @@ const zones: Zone[] = [
   },
 ]
 
-function Brand() {
+function Brand({ href = '#top' }: { href?: string }) {
   return (
-    <a className="brand" href="#top" aria-label="Space Con — til toppen">
-      <span className="brand-mark" aria-hidden="true" />
-      <span className="brand-word">
-        SPACE <span>CON</span>
-      </span>
+    <a className="brand" href={href} aria-label="Space Con — spacecon.dk">
+      <img
+        className="brand-logo"
+        src="/brand/logo.webp"
+        srcSet="/brand/logo.webp 1x, /brand/logo-2x.webp 2x"
+        width={168}
+        height={39}
+        alt="Space Con"
+      />
     </a>
   )
 }
@@ -747,6 +750,9 @@ function App() {
           <a href="#vision" onClick={closeMenu}>
             Vision
           </a>
+          <a href="#mission" onClick={closeMenu}>
+            Mission
+          </a>
           <a href="#plantegning" onClick={closeMenu}>
             Plantegning
           </a>
@@ -756,8 +762,14 @@ function App() {
           <a href="#faser" onClick={closeMenu}>
             Faser
           </a>
-          <a className="nav-cta" href="#konceptstatus" onClick={closeMenu}>
-            Konceptstatus <ArrowUpRight size={13} />
+          <a
+            className="nav-cta"
+            href="https://spacecon.dk"
+            target="_blank"
+            rel="noreferrer"
+            onClick={closeMenu}
+          >
+            spacecon.dk <ArrowUpRight size={13} />
           </a>
         </nav>
       </header>
@@ -765,22 +777,38 @@ function App() {
       <main>
         <section className="hero" id="vision" aria-labelledby="hero-brand">
           <div className="hero-copy">
-            <div className="eyebrow">Engdraget 7B · 6800 Varde</div>
+            <div className="eyebrow">Engdraget 7B · 6800 Varde · Fra spacecon.dk</div>
             <p className="hero-brand" id="hero-brand">
               SPACE <span>CON</span>
             </p>
             <h1>Vores nye kontor og værksted — til habitatet og til Grok Bot.</h1>
             <p className="hero-intro">
-              Et jordnært HQ i den eksisterende hall ved jernbanen: prototypshal,
-              kontor og Mission Ops. Bygget, så vi kan starte en dag — ikke som
-              science fiction.
+              Det sted, hvor visionen på{' '}
+              <a className="inline-link" href="https://spacecon.dk" target="_blank" rel="noreferrer">
+                spacecon.dk
+              </a>{' '}
+              bliver fysisk: prototypshal, kontor og Mission Ops i den eksisterende
+              hall ved jernbanen — bygget, så vi kan starte en dag.
             </p>
+            <div className="hero-status" aria-label="Status fra spacecon.dk">
+              <span>
+                <i className="status-dot" /> Tidlig udviklingsfase
+              </span>
+              <span>
+                <i className="status-dot" /> Jordbaseret prototype planlagt
+              </span>
+            </div>
             <div className="hero-actions">
               <a className="button button-primary" href="#plantegning">
                 Udforsk konceptet <ArrowDown size={14} />
               </a>
-              <a className="button button-quiet" href="#site">
-                Se placeringen <MapPin size={14} />
+              <a
+                className="button button-quiet"
+                href="https://spacecon.dk"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Åbn spacecon.dk <ArrowUpRight size={14} />
               </a>
             </div>
           </div>
@@ -793,14 +821,94 @@ function App() {
         </section>
 
         <div className="ticker" aria-label="Space Con udvikler modulære habitatløsninger">
-          <span>BYG PÅ JORDEN</span>
+          <span>STANDARDISEREDE GRÆNSEFLADER</span>
           <b>✳</b>
-          <span>TEST I FULD SKALA</span>
+          <span>MODULÆR ARKITEKTUR</span>
+          <b>✳</b>
+          <span>JORDBASERET PROTOTYPE</span>
           <b>✳</b>
           <span>GROK BOT MISSION OPS</span>
           <b>✳</b>
-          <span>DESIGN TIL EKSTREME VERDENER</span>
+          <span>SPACECON.DK</span>
         </div>
+
+        <section className="section mission-section" id="mission" aria-labelledby="mission-heading">
+          <div className="section-inner mission-grid">
+            <div>
+              <div className="section-kicker">00 / Fra spacecon.dk</div>
+              <h2 id="mission-heading">
+                Hvorfor
+                <br />
+                stedet findes.
+              </h2>
+              <p className="section-lead">
+                Space Con udvikler en modulær habitatarkitektur med standardiserede
+                grænseflader — til Månen, Mars og analoganlæg på Jorden. HQ’et er det
+                sted, hvor den jordbaserede prototype kan bygges og testes.
+              </p>
+              <div className="mission-links">
+                <a
+                  className="text-link"
+                  href="https://spacecon.dk/#system"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Habitatsystemet på spacecon.dk <MoveUpRight size={12} />
+                </a>
+                <a
+                  className="text-link"
+                  href="https://spacecon.dk/om-os/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Menneskene bag <MoveUpRight size={12} />
+                </a>
+                <a
+                  className="text-link"
+                  href="https://spacecon.dk/kontakt/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Start samtalen <MoveUpRight size={12} />
+                </a>
+              </div>
+            </div>
+            <div className="mission-panel">
+              <figure className="mission-visual">
+                <img
+                  src="/brand/habitat.jpg"
+                  alt="Space Con — to habitatmoduler på Månen med Jorden over horisonten"
+                  width={1200}
+                  height={630}
+                />
+                <figcaption>Konceptvisualisering · ikke en færdig prototype · spacecon.dk</figcaption>
+              </figure>
+              <ul className="principle-list">
+                <li>
+                  <span>01</span>
+                  <div>
+                    <strong>Standardiserede grænseflader</strong>
+                    <p>Én mekanisk og elektrisk standard for alle koblinger.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>02</span>
+                  <div>
+                    <strong>Modulær arkitektur</strong>
+                    <p>Gentagelige byggesten — fra Månen til Mars uden at starte forfra.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>03</span>
+                  <div>
+                    <strong>Jordbaseret prototype</strong>
+                    <p>Næste større milepæl på spacecon.dk — det her HQ skal gøre den mulig.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
         <section className="section plan-section" id="plantegning" aria-labelledby="plan-heading">
           <div className="section-inner">
@@ -929,6 +1037,14 @@ function App() {
                 afklaring, finansiering og relevante myndighedsforhold.
               </p>
             </div>
+            <p className="phase-bridge">
+              Faserne her understøtter milepælene på{' '}
+              <a href="https://spacecon.dk" target="_blank" rel="noreferrer">
+                spacecon.dk
+              </a>
+              : fra koncept og systemarkitektur frem mod den jordbaserede
+              prototype.
+            </p>
             <div className="phase-list">
               <article className="phase-row">
                 <span className="phase-num">FASE 0</span>
@@ -936,9 +1052,10 @@ function App() {
                 <div>
                   <p>
                     Afklar stedets egnethed, dialog med relevante parter og
-                    rammerne for næste beslutning.
+                    rammerne for næste beslutning — i tråd med koncept- og
+                    systemarkitekturarbejdet.
                   </p>
-                  <span className="phase-tag">Koncept for dette site · ikke godkendt</span>
+                  <span className="phase-tag">Matcher spacecon.dk · koncept i gang</span>
                 </div>
               </article>
               <article className="phase-row">
@@ -946,8 +1063,8 @@ function App() {
                 <h3>Ibrugtagning af hall + kontorannex</h3>
                 <div>
                   <p>
-                    Mulig ibrugtagning af eksisterende hall og kontorannex med en
-                    passende indledende indretning.
+                    Fit-out af eksisterende hall og kontorannex, så holdet har et
+                    sted at arbejde mens 3D-modeller og tekniske analyser fortsætter.
                   </p>
                   <span className="phase-tag">Indretning · forudsat afklaring</span>
                 </div>
@@ -957,21 +1074,21 @@ function App() {
                 <h3>Værkstedsopgradering</h3>
                 <div>
                   <p>
-                    Vurdér rulleport, kran eller hoist og el-kapacitet til
-                    håndtering af større moduler.
+                    Rulleport, kran/hoist og el-kapacitet til modulsektioner —
+                    klar til tekniske samarbejdspartnere og mockhardware.
                   </p>
                   <span className="phase-tag">Teknisk opgradering</span>
                 </div>
               </article>
               <article className="phase-row">
                 <span className="phase-num">FASE 3</span>
-                <h3>Analog/habitat-testbay</h3>
+                <h3>Jordbaseret prototype / analog bay</h3>
                 <div>
                   <p>
-                    Et muligt analogt habitat-testområde til integration og
-                    jordbaseret prototypeafprøvning.
+                    Det næste større mål på spacecon.dk: integration og
+                    afprøvning af den jordbaserede habitatprototype i hallen.
                   </p>
-                  <span className="phase-tag">Muligt mål · prototype på Jorden</span>
+                  <span className="phase-tag">Planlagt milepæl · spacecon.dk</span>
                 </div>
               </article>
             </div>
@@ -1019,12 +1136,46 @@ function App() {
           <div>
             <strong>Konceptstatus · tidlig udviklingsfase</strong>
             <p>
-              Denne side viser en jordnær konceptvision — ikke et løfte om, at
-              Engdraget 7B er købt, godkendt eller bygget. Siteoplysninger,
-              visualiseringer og cirka-mål er skitser til videre undersøgelse og
-              udgør ikke opmåling, teknisk rådgivning eller byggeplan. En
-              jordbaseret prototype er et muligt næste mål i visionen.
+              Denne side udvider visionen fra{' '}
+              <a href="https://spacecon.dk" target="_blank" rel="noreferrer">
+                spacecon.dk
+              </a>{' '}
+              — den er ikke et løfte om, at Engdraget 7B er købt, godkendt eller
+              bygget. Siteoplysninger, visualiseringer og cirka-mål er skitser til
+              videre undersøgelse. Den jordbaserede prototype forbliver den
+              planlagte milepæl på hjemmesiden.
             </p>
+          </div>
+        </section>
+
+        <section className="web-cta" aria-labelledby="web-cta-heading">
+          <div className="section-inner web-cta-inner">
+            <div>
+              <div className="section-kicker">spacecon.dk</div>
+              <h2 id="web-cta-heading">Der er langt til opsendelse.</h2>
+              <p>
+                Det er nu, grundlaget lægges — og nu, samtalerne føres. Se
+                habitatsystemet, holdet og samarbejdssporene på vores hjemmeside.
+              </p>
+            </div>
+            <div className="web-cta-actions">
+              <a
+                className="button button-primary"
+                href="https://spacecon.dk"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Gå til spacecon.dk <ArrowUpRight size={14} />
+              </a>
+              <a
+                className="button button-quiet"
+                href="https://spacecon.dk/kontakt/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Kontakt
+              </a>
+            </div>
           </div>
         </section>
       </main>
@@ -1032,16 +1183,35 @@ function App() {
       <footer className="footer">
         <div className="footer-top">
           <div>
-            <Brand />
+            <Brand href="https://spacecon.dk" />
             <p>
-              Modulære habitatsystemer
+              Standardiserede habitatsystemer
               <br />
-              til ekstreme miljøer — og Jorden.
+              til Månen, Mars og analoganlæg på Jorden.
             </p>
+            <div className="footer-site-links">
+              <a href="https://spacecon.dk/" target="_blank" rel="noreferrer">
+                Start
+              </a>
+              <a href="https://spacecon.dk/samarbejde/" target="_blank" rel="noreferrer">
+                Samarbejde
+              </a>
+              <a href="https://spacecon.dk/om-os/" target="_blank" rel="noreferrer">
+                Om os
+              </a>
+              <a href="https://spacecon.dk/faq/" target="_blank" rel="noreferrer">
+                FAQ
+              </a>
+              <a href="https://spacecon.dk/kontakt/" target="_blank" rel="noreferrer">
+                Kontakt
+              </a>
+            </div>
           </div>
           <div className="footer-address">
             <div>
               <span>Juridisk adresse</span>
+              C/O Nico Sandvang Prang
+              <br />
               Månevej 38
               <br />
               6800 Varde
@@ -1054,7 +1224,11 @@ function App() {
             </div>
             <div>
               <span>Virksomhedsoplysninger</span>
-              CVR 45887871 · spacecon.dk
+              CVR 45887871
+              <br />
+              <a href="https://spacecon.dk" target="_blank" rel="noreferrer">
+                spacecon.dk
+              </a>
             </div>
           </div>
         </div>
